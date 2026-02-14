@@ -1,0 +1,15 @@
+[Unit]
+Description=Raspberry Pi HDMI Idle Screen Off (kmsblank)
+After=multi-user.target
+
+[Service]
+Type=simple
+User=root
+Environment=IDLE_SECONDS=600
+Environment=CONNECTOR=HDMI-A-1
+ExecStart=/usr/local/bin/kiosk-hdmi-idle.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
